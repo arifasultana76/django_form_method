@@ -61,16 +61,16 @@ def delete_dept(request,id):
     return redirect('department_list')
 
 def info_list(request):
-    data = DepartmentModel.objects.all()
+    info_form = InfoModel.objects.all()
 
-    return render(request,'info/info_list.html',{'info':data})
+    return render(request,'info/info_list.html',{'info_form':info_form})
 
 
 
 
 def add_info(request):
     if request.method=="POST":
-       info_form = InfoModel(request.POST)
+       info_form = InfoForm(request.POST)
 
        if info_form.is_valid():
            info_form.save()
@@ -78,11 +78,9 @@ def add_info(request):
     else:
         info_form=InfoForm()
 
-
     context ={
-        'info': info_form
+        'info_form': info_form
     }
-   
     
     return render(request,'info/add_info.html',context)
 
@@ -90,18 +88,18 @@ def add_info(request):
 
 def edit_info(request,id):
 
-    info = InfoModel.objects.get(id=id)
+    info_form = InfoModel.objects.get(id=id)
     if request.method=="POST":
-       info_form = DepartmentForm(request.POST,instance=info)
+       info_form = InfoForm(request.POST,instance=info_form)
 
        if info_form.is_valid():
            info_form.save()
            return redirect('info_list')
     else:
-        info_form=DepartmentForm(instance=info)
+        info_form=InfoForm(instance=info_form)
 
     context ={
-        'info': info_form
+        'info_form': info_form
     }
    
     

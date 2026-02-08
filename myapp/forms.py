@@ -13,4 +13,3 @@ class InfoForm(forms.ModelForm):
         fields = '__all__'  
 
 
-
